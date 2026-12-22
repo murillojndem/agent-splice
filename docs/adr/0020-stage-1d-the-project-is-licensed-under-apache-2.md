@@ -1,6 +1,7 @@
 # ADR 0020 — Stage 1D: the project is licensed under Apache-2.0
 
-- Status: Accepted, decision 3 extended by [ADR 0024](0024-stage-1d-dotnet-10-lts-before-the-first-alpha.md) (ASP.NET Core's own license in `licenses/`)
+- Status: Accepted, decision 3 extended by [ADR 0024](0024-stage-1d-dotnet-10-lts-before-the-first-alpha.md) (ASP.NET Core's own license in `licenses/`);
+  decisions 1, 4, and 5 superseded by [ADR 0032](0032-the-project-is-licensed-under-mit.md) (the license is MIT)
 - Date: 2026-10-16
 - Related: [ADR 0017](0017-stage-1d-a-windows-package-that-needs-no-dotnet-sdk.md) (the package that
   bundles a runtime), [ADR 0018](0018-stage-1d-tagged-releases-as-reviewed-drafts.md) (decision 6: a
@@ -37,6 +38,10 @@ body is not the license it names, so a contract test pins the file's SHA-256.
 
 `NOTICE` names the product and the copyright holder, `Copyright 2026 Murillo Jorge Nóbrega de Melo`.
 `Directory.Build.props` carries the same line as `Copyright`, so the assemblies say it too.
+
+> Superseded by [ADR 0032](0032-the-project-is-licensed-under-mit.md). `LICENSE` is the MIT License
+> template GitHub publishes, with its copyright line filled in. The contract test pins the template's
+> SHA-256 and holds that line to the build's `Copyright`.
 
 ### 2. One license file at the root
 
@@ -95,6 +100,8 @@ That repository URL was wrong: it named `agentsplice/agentsplice`, which does no
 repository the project lives in, `murillojndem/agent-splice`. Contract tests hold all of these to one
 value.
 
+> Superseded by ADR 0032 in its value only: the three declarations name `MIT`.
+
 ### 5. Contributions come in under the license they go out under
 
 `CONTRIBUTING.md` says what section 5 of the license provides: unless a contributor explicitly states
@@ -102,6 +109,9 @@ otherwise, a contribution intentionally submitted for inclusion is licensed unde
 additional ones. Contributions offered under other terms are not accepted. There is no contributor
 license agreement and no sign-off requirement. A new dependency must be under a compatible license and be
 listed in `THIRD-PARTY-NOTICES.md` in the same change.
+
+> Superseded by ADR 0032. The MIT License has no clause on contributions, so `CONTRIBUTING.md` states the
+> terms itself: a contribution submitted for inclusion is licensed under the MIT License.
 
 ### 6. A channel for reports that works
 

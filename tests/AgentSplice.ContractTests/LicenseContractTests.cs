@@ -10,8 +10,8 @@ using YamlDotNet.RepresentationModel;
 namespace AgentSplice.ContractTests;
 
 /// <summary>
-/// AgentSplice is licensed under Apache-2.0, every place that says so says the same thing, and every
-/// artifact carries the license and the notices of what it bundles (ADR 0020).
+/// AgentSplice is licensed under MIT, every place that says so says the same thing, and every artifact
+/// carries the license and the notices of what it bundles (ADR 0020, ADR 0032).
 /// </summary>
 /// <remarks>
 /// Nothing here breaks a build or a request, and each failure is public. A license text edited by hand is
@@ -23,25 +23,36 @@ namespace AgentSplice.ContractTests;
 public sealed partial class LicenseContractTests
 {
     /// <summary>
-    /// The SHA-256 of https://www.apache.org/licenses/LICENSE-2.0.txt as the Apache Software Foundation
-    /// publishes it, LF line endings and all.
+    /// The SHA-256 of the MIT License template GitHub publishes, the <c>body</c> of
+    /// https://api.github.com/licenses/mit, LF line endings and all, with its copyright line still the
+    /// template's.
     /// </summary>
-    private const string ApacheLicenseSha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30";
+    private const string MitTemplateSha256 = "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1";
 
-    private const string Spdx = "Apache-2.0";
+    /// <summary>The template's copyright line, the only one a licensor fills in.</summary>
+    private const string MitTemplateCopyright = "Copyright (c) [year] [fullname]";
+
+    private const string Spdx = "MIT";
 
     /// <summary>The kinds of restored asset that put a file into the build.</summary>
     private static readonly string[] ShippedAssetGroups = ["runtime", "native", "runtimeTargets", "resource"];
 
     [Fact]
-    public void The_license_is_the_apache_license_word_for_word()
+    public void The_license_is_the_mit_license_word_for_word()
     {
         // .gitattributes checks text out with LF everywhere; the normalisation keeps the digest meaningful
         // for a checkout that ignored it.
-        var text = RepositoryPaths.ReadText("LICENSE").Replace("\r\n", "\n", StringComparison.Ordinal);
-        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+        var lines = RepositoryPaths.ReadText("LICENSE").Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
 
-        Assert.Equal(ApacheLicenseSha256, digest, ignoreCase: true);
+        // The copyright line names the year and the holder the build declares, as the template words it.
+        Assert.True(lines.Length > 2, "LICENSE has no copyright line.");
+        Assert.Equal(BuildProperty("Copyright").Replace("Copyright ", "Copyright (c) ", StringComparison.Ordinal), lines[2]);
+
+        // Every other byte is the template's.
+        lines[2] = MitTemplateCopyright;
+        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join('\n', lines))));
+
+        Assert.Equal(MitTemplateSha256, digest, ignoreCase: true);
     }
 
     [Fact]

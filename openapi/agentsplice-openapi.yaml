@@ -8,8 +8,8 @@ info:
     is OpenAI-compatible ingress. The /api/v1 surface exposes AgentSplice
     diagnostics and metadata. Stage 1 does not perform text-to-tool recovery.
   license:
-    name: Apache License 2.0
-    identifier: Apache-2.0
+    name: MIT License
+    identifier: MIT
 servers:
   - url: http://127.0.0.1:5280
     description: Local loopback default

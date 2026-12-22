@@ -354,8 +354,9 @@ ADR 0025 closed it, and `KestrelWireTests` now shows it on a real listener (part
 A license is published once and read by everyone who receives an artifact, so `LicenseContractTests`
 reads the files every build and holds them to one another (ADR 0020):
 
-- `LICENSE` is the Apache License 2.0 word for word: its SHA-256, with LF line endings, is the one of the
-  text the Apache Software Foundation publishes;
+- `LICENSE` is the MIT License word for word: its copyright line names the year and holder the build
+  declares, and with that line put back to the template's, its SHA-256, with LF line endings, is the one
+  of the template GitHub publishes (ADR 0032; until then it was the Apache License 2.0);
 - exactly one file at the root has a name GitHub's license detection reads, and there is no `LICENSES`
   directory, so GitHub can name the repository's license;
 - `package.json`, the OpenAPI document's `info.license`, and the image's

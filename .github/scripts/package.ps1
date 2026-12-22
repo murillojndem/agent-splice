@@ -238,7 +238,7 @@ unless agentsplice:persistence:connectionString names another file.$privacy$quar
 On a machine other people use, set an administrative token, as the instructions show:
 without one, every account on it can read the trace metadata through /api/v1.
 
-AgentSplice is licensed under the Apache License 2.0: see LICENSE and NOTICE. The software
+AgentSplice is licensed under the MIT License: see LICENSE and NOTICE. The software
 it bundles is listed with its licenses in THIRD-PARTY-NOTICES.md, and the licenses and notices
 of the .NET runtime and ASP.NET Core it carries are in the licenses folder.
 

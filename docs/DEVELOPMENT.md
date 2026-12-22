@@ -354,8 +354,8 @@ Versions are centrally managed. Add a `PackageVersion` to `Directory.Packages.pr
 the package without a version in the project file.
 
 A package the gateway ships, and a runtime dependency of the dashboard, must be under a license
-compatible with Apache-2.0 and must be listed in `THIRD-PARTY-NOTICES.md` with its license and
-copyright, in the same change (ADR 0020). `LicenseContractTests` fails until it is. It reads the
+compatible with MIT and must be listed in `THIRD-PARTY-NOTICES.md` with its license and
+copyright, in the same change (ADR 0020, ADR 0032). `LicenseContractTests` fails until it is. It reads the
 gateway's restored graph, `src/AgentSplice.Api/obj/project.assets.json`, so restore the solution before
 running the contract tests on their own. Every package there that puts a runtime, native, or resource
 file into the build must be in the Packages column of the notices' Components table, by its name or by a

@@ -145,7 +145,7 @@ It delivered:
   client, with a README quickstart, checked against the gateway's address, headers, settings, and
   error codes (ADR 0019);
 - the Apache License 2.0, carried with the notices of what each artifact bundles, and a private channel
-  for vulnerability reports (ADR 0020);
+  for vulnerability reports (ADR 0020; the license is MIT since ADR 0032);
 - a self-contained Linux package beside the Windows one, built and smoke-tested on Linux in CI, with a
   release's assets assembled and verified on every change (ADR 0021);
 - the image saved as the archive a release carries, run from that archive the way the installation guide

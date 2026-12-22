@@ -2,6 +2,24 @@
 
 All notable changes will be documented here.
 
+## Unreleased
+
+### The license is MIT
+
+AgentSplice is licensed under the MIT License from this change on (ADR 0032). `LICENSE` is the MIT
+License template GitHub publishes, with the copyright line `Copyright (c) 2026 Murillo Jorge Nóbrega de
+Melo`. 0.2.0-alpha to 0.2.3-alpha, and their images, stay available under the Apache License 2.0 they
+were published under.
+
+- The dashboard's `package.json`, the OpenAPI document's `info.license`, the image's
+  `org.opencontainers.image.licenses` label, `NOTICE`, the README, and the `README.txt` each package
+  carries name MIT. The CI `image` and `image-archive` jobs check the label for `MIT`.
+- `CONTRIBUTING.md` states the terms of a contribution itself, since the MIT License has no clause for
+  them: a contribution submitted for inclusion is licensed under the MIT License.
+- `LicenseContractTests` pins the SHA-256 of GitHub's template and checks the copyright line against the
+  build's `Copyright`.
+- `THIRD-PARTY-NOTICES.md` does not change: the bundled components keep their own licenses and notices.
+
 ## 0.2.3-alpha — 2026-10-19
 
 ### After 0.2.2-alpha

@@ -80,7 +80,7 @@ WORKDIR /app
 LABEL org.opencontainers.image.title="AgentSplice" \
       org.opencontainers.image.description="An experimental alpha: a local trace proxy for OpenAI-compatible model runtimes such as LM Studio. It forwards requests unchanged and records where the time went, never prompts or model output." \
       org.opencontainers.image.source="https://github.com/murillojndem/agent-splice" \
-      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version=""
 
 # The process binds to the container interface; loopback-only exposure is the operator's port

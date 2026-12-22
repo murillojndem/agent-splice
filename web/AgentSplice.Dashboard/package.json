@@ -1,7 +1,7 @@
 {
   "name": "agentsplice-dashboard",
   "version": "0.2.3-alpha",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Optional diagnostic surface over the documented AgentSplice /api/v1 endpoints.",

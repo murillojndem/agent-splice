@@ -392,7 +392,7 @@ a useful one includes. Questions and ideas go to
 [Discussions](https://github.com/murillojndem/agent-splice/discussions). Report a vulnerability
 privately, as [SECURITY.md](SECURITY.md) describes, never in a public issue.
 
-AgentSplice is licensed under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). The software it
+AgentSplice is licensed under the [MIT License](LICENSE); see [NOTICE](NOTICE). The software it
 bundles is listed with its licenses in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 If AgentSplice is useful to you, a GitHub star helps other developers find it.
