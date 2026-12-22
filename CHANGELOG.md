@@ -20,6 +20,13 @@ were published under.
   build's `Copyright`.
 - `THIRD-PARTY-NOTICES.md` does not change: the bundled components keep their own licenses and notices.
 
+### YamlDotNet 18.1.2
+
+The contract tests read YAML with YamlDotNet, now 18.1.2 instead of 18.1.0, which fixes
+GHSA-r5w3-c3gf-w53h (stack exhaustion from recursive node hashing). After the advisory was published on
+2026-12-02, NuGet's audit refused to restore 18.1.0, so CI failed at restore. Only the contract tests
+reference YamlDotNet; no package or image carries it.
+
 ## 0.2.3-alpha — 2026-10-19
 
 ### After 0.2.2-alpha
